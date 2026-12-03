@@ -1,0 +1,3 @@
+# ESCORT-1st curve-only application
+
+Recorded before evaluating the win-ratio bounds on 3 December 2026. Evaluate six, 12 and 18 months. Use only the released WinKM overall-survival and progression-free-survival curve coordinates to calculate the bounds. Compare an arm of camrelizumab plus chemotherapy with placebo plus chemotherapy. Use the existing strict-win convention, and report both one-sided repairs if the curves cross. Check each calculation against explicit joint distributions. No individual records will be used. Any model estimate shown would need the same time grid and an explicit accounting of differences in convention.

@@ -1,0 +1,5 @@
+"time","win_os","loss_os","win_pd","loss_pd","win","loss","branch","raw_win","raw_loss"
+2.5,0,0,0,1,0,1,"unadjusted",0,1
+3.5,0.75,0,0,0.25,0.75,1,"unadjusted",0.75,0.25
+2.5,0,0,0,1,0,1,"theta_1",0,1
+3.5,0.75,0,0,0.25,0.75,1,"theta_1",0.75,0.25

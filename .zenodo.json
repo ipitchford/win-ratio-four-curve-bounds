@@ -1,0 +1,124 @@
+{
+ "title": "What two survival curves per trial arm determine about a win ratio",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Sharp death-first bounds from overall and event-free survival, with a sampling layer and a note on WinKM.</p><p><strong>Context.</strong> A win ratio compares a randomly chosen treated patient with a randomly chosen control patient, first on survival to a fixed horizon and then, if both survive, on time to a first nonfatal event such as relapse or hospitalisation. Many trials now report one. Reviewers and meta-analysts often have only the published overall-survival and event-free-survival curves for each arm. Those four curves fix the survival comparison but not how often patients with an early event went on to survive, which decides the second comparison.</p><p><strong>Results.</strong> (1) The exact range of death-first win ratios, win and loss probabilities and net benefit compatible with the four curves, with ties and atoms; two fixed pairs of joint laws attain both ends at every horizon (Theorem 1, combining Arnold, Molchanov and Ziegel's extremal laws for ordered pairs with Mao's ordering of the survivor comparison). Worked example: four patients per arm give the range [7/3, 4]. (2) A sharp range when a trial also reports linked counts (Proposition 2); in the colon trial one linked one-year count narrows [1.576, 1.721] to [1.603, 1.692]. (3) On curves rebuilt from public records, the range lies above one at all four horizons of Mao's colon cancer example (7 years: 1.470-1.478) and at 1 and 2 years of the HF-ACTION subgroup, and straddles one at 3 and 4 years (4 years: 0.874-2.010). Mao's elementary bounds are much wider; under his nonnegative-association assumption the HF-ACTION range lies above one at every horizon, so there the direction comes from the assumption. (4) A nominal patient bootstrap keeps the colon direction at each horizon separately and none of the HF-ACTION directions; a band-propagation proposition carries confidence bands for the curves to the ratio. (5) WinKM takes a running maximum of the win and loss totals across horizons, which leaves them unchanged only when both are nondecreasing over the evaluation grid; an example turns a ratio of 3 into 0.75. On the published examples the effect is small (largest change 1.2664 to 1.2835) and no direction changes.</p><p><strong>Credit.</strong> Arnold, Molchanov and Ziegel (extremal joint laws with ordered marginals); Mao (2024, 2025, 2026; the curve-based approximation, its bounds and case studies, WinKM and the rmt data); Pocock et al., Finkelstein and Schoenfeld, Buyse (win ratio and pairwise comparisons); Guyot et al. (curve reconstruction); Imbens and Manski, Fang and Santos (inference for partially identified and directionally differentiable parameters); Nutz and Wang (directional transport).</p><p><strong>Scope and assurance.</strong> Scope: two-tier death-first rule; patients drawn independently from the two arms. Ranges from estimated curves are plug-in ranges; the bootstrap limits are nominal and their coverage is not established. The published HF-ACTION four-year IPCW value (1.26) was matched by none of the tested grids and its computation remains open; the sharp set conditional on WinKM's extra counts is open. The WinKM change has not been offered upstream. Unrefereed candidate. Assurance: internal AI-assisted review only: a Claude review panel covering five reviewer roles and a Claude re-review of the revision, a Codex adversarial review of the original and a Codex audit of the new and rewritten proofs; every check replayed from a fresh copy. These are AI-assisted checks, not human peer review.</p><p><strong>Author and licences.</strong> Anonymous. Text, figure, certificates and documentation: CC0-1.0. Code: CC0-1.0, or MIT if preferred. Four data files derived from the rmt R package (data/risk_sets.csv, data/patient_exits.csv, data/raw_km.csv, data/colon_one_year_linked.csv): GPL-2.0-or-later. No WinKM files are included (that repository carries no licence); scripts download and check them. See LICENSE.md.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "other-open",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-03",
+ "doi": "10.5281/zenodo.24788083",
+ "keywords": [
+  "win ratio",
+  "hierarchical composite endpoints",
+  "generalized pairwise comparisons",
+  "survival analysis",
+  "partial identification",
+  "ordered marginals",
+  "Kaplan-Meier reconstruction",
+  "clinical trials"
+ ],
+ "notes": "Mixed licences, see LICENSE.md: text, figure, certificates and documentation CC0-1.0; code CC0-1.0 or MIT; the four rmt-derived data files GPL-2.0-or-later.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/win-ratio-four-curve-bounds/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/win-ratio-four-curve-bounds/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.1016/j.jmva.2019.104585",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/sim.3923",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1093/restud/rdy049",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/(SICI)1097-0258(19990615)18:11<1341::AID-SIM129>3.0.CO;2-7",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1186/1471-2288-12-9",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1111/j.1468-0262.2004.00555.x",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.jclinepi.2026.112315",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1001/jama.2021.12836",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1177/17407745241259356",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1016/j.spl.2025.110478",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1002/sim.70569",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1056/nejm199002083220602",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1214/21-AAP1712",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1001/jama.2009.454",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1093/eurheartj/ehr352",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "https://github.com/lmaowisc/winkm/tree/18b474ceba470be2b9048bd17b9d5e5b8b675c15",
+   "relation": "references",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://CRAN.R-project.org/package=rmt",
+   "relation": "references",
+   "scheme": "url"
+  }
+ ]
+}

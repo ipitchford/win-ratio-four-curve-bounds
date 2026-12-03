@@ -1,0 +1,32 @@
+\section{Sensitivity to errors in the four curves}\label{sec:stability}
+This appendix bounds how far the sharp endpoints can move when the four curves are perturbed, which gives deterministic tolerances for the classifications.
+
+At a fixed horizon \(\tau\), compare two coherent sets of marginal curves.
+Let \(d_a=\|G_a-\widetilde G_a\|_\infty\) and \(e_a=\|F_a-\widetilde F_a\|_\infty\) on \([0,\tau]\).
+These are also the largest absolute errors in the corresponding overall and event-free survival curves.
+Set \(p_a=\max(d_a,e_a)\) and \(h_a=2d_a+e_a\).
+At the lower endpoint of Theorem~\ref{th:main}, each of \(W,L\) changes by at most \(p_0+h_1\).
+At the upper endpoint, each changes by at most \(h_0+p_1\).
+The respective bounds on the change in net benefit \(W-L\) are twice as large.
+
+\begin{proof}
+Rank the outcomes on a single ordered scale. Deaths by \(\tau\) rank first in order of death time, survivors who had an event by \(\tau\) rank next in order of event time, and event-free survivors share the top rank.
+A larger rank wins. In each arm the rank distribution function is \(G(t)\) along the death tier, \(G(\tau)+b(t)\) along the survivor-event tier, and one at the top.
+For the more favourable law \(b=l\), its middle tier is \(\max\{G(\tau),F(t)\}\), which changes by at most \(p=\max(d,e)\).
+For \(b=u\), the middle tier is \(G(\tau)+\inf_{s\in[t,\tau]}(F(s)-G(s))\).
+The first term changes by at most \(d\) and the infimum by at most \(d+e\).
+Thus the two rank distribution functions change in supremum norm by at most \(p\) and \(h\), respectively.
+
+For independent ranks \(X,Y\) with distribution functions \(H,K\), replacing \(H\) changes \(\Prb(X>Y)\) by at most \(\|H-\widetilde H\|_\infty\), by conditioning on \(Y=y\) and using \(1-H(y)\).
+Replacing \(K\) costs at most \(\|K-\widetilde K\|_\infty\), by conditioning on \(X=x\) and using \(K(x-)\).
+The same bounds hold for \(\Prb(Y>X)\) with the roles exchanged, including at atoms.
+Replacing the two rank distributions in succession gives the assertions.
+\end{proof}
+
+If all four curve errors are at most \(\varepsilon\), each net-benefit endpoint changes by at most \(8\varepsilon\).
+For a nonzero endpoint \(N\), a sufficient condition for its sign to persist is \(\varepsilon<|N|/8\).
+For the record-derived curves, the following common-error thresholds use the lower net-benefit endpoint and round down to 0.001 percentage point.
+In the colon trial at 1, 2, 4 and 7 years they are 1.131, 1.152, 1.779 and 1.862 percentage points respectively.
+In HF-ACTION at 1, 2, 3 and 4 years they are 0.745, 0.363, 0.491 and 0.829 percentage points.
+At the last two horizons the lower endpoint is negative and the positive upper endpoint is farther from zero, so the same thresholds preserve both signs.
+These conservative tolerances describe how far all four curves may move while guaranteeing the stated classifications. Section~\ref{sec:sampling} turns to sampling error.

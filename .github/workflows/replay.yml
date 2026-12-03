@@ -1,0 +1,45 @@
+# SPDX-License-Identifier: CC0-1.0 OR MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+jobs:
+  replay:
+    name: SHA256SUMS; every Python check under python -I -O; negative controls
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check SHA256SUMS
+        run: sha256sum -c SHA256SUMS
+      - name: Replay the Python checks in a fresh copy (code/replay.sh, each check exits nonzero on failure)
+        run: |
+          set -e
+          D="$RUNNER_TEMP/pkg"; cp -R . "$D"; cd "$D"
+          python3 -I -c 'import platform; print("Python", platform.python_version(), platform.platform())'
+          PYTHON="python3 -I" sh code/replay.sh
+      - name: Negative controls (each check must reject a one-value change in its certificate)
+        run: |
+          set -e
+          B="$RUNNER_TEMP/pkg"
+          neg() {
+            D="$RUNNER_TEMP/neg-$1"; cp -R "$B" "$D"; cd "$D"
+            sed "s#$4#$5#" "$3" > tmp && mv tmp "$3"
+            ! cmp -s "$3" "$B/$3"
+            if python3 -I -O "$2" > /dev/null 2>&1; then echo "$1 accepted a changed certificate"; exit 1; fi
+            echo "$1: change rejected"
+          }
+          neg reproduce code/reproduce.py certificates/endpoints.json '"win": "7907/31920"' '"win": "7908/31920"'
+          neg bands code/bands.py certificates/mao_comparison.csv 1.061317 1.061318
+          neg escort code/escort1st.py certificates/escort1st.json '"count": 7' '"count": 8'
+          neg bootstrap code/bootstrap.py certificates/bootstrap.csv 1.142681 9.999
+      - name: Tracked files unchanged
+        run: test -z "$(git status --porcelain --untracked-files=no)"

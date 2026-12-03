@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[a4paper,textwidth=158mm,hcentering,top=25mm,bottom=23mm,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[utf8]{inputenc}
+\usepackage{mathtools,amssymb,booktabs,graphicx}
+\usepackage{flafter,placeins,needspace}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={What two survival curves per trial arm determine about a win ratio},
+  pdfauthor={Anonymous}, pdfsubject={Sharp bounds for death-first comparisons, with trial reanalyses}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\pos}[1]{\bigl[#1\bigr]_+}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\setlength{\parindent}{1.25em}
+\setlength{\textfloatsep}{12pt plus 3pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{12pt plus 3pt minus 2pt}
+\renewcommand{\topfraction}{.85}
+\renewcommand{\bottomfraction}{.65}
+\renewcommand{\textfraction}{.10}
+\raggedbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=5000
+\setlength{\emergencystretch}{1.5em}
+\makeatletter
+\renewcommand{\@settitle}{\begin{center}\normalfont\bfseries
+  \fontsize{17}{20}\selectfont\@title\par\end{center}}
+\makeatother
+\renewcommand{\bibliofont}{\small}
+\title[Sharp bounds for a death-first win ratio]
+  {What two survival curves per trial arm\\determine about a win ratio}
+\date{3 December 2026}
+\keywords{Win ratio, hierarchical composite endpoints, survival analysis, partial identification, ordered marginals}
+\author{Anonymous}
+\thanks{Version 0.1.0-candidate. DOI \href{https://doi.org/10.5281/zenodo.24788083}{10.5281/zenodo.24788083}.}
+\begin{document}
+\begin{abstract}
+A win ratio compares two randomly chosen patients, one from each trial arm, first on survival and then, if both survive, on time free of a nonfatal event such as relapse or hospitalisation. Trial reports usually publish only the overall and event-free survival curves for each arm. Those four curves fix the survival comparison but not the second one, because they do not say how often patients who had an early event went on to survive. We give the exact range of death-first win ratios compatible with the four curves when the smallest attainable loss probability is positive, together with sharp bounds on the win and loss probabilities and on net benefit, which need no such condition. The range follows by combining a published theorem on bivariate laws with ordered components (Arnold, Molchanov and Ziegel) with Mao's stochastic ordering of the survivor comparison. What is new is that two fixed pairs of joint laws attain the two ends at every horizon simultaneously, a sharp version for trials that also report linked counts, a comparison with Mao's own bounds, a sampling layer, and the consequences for published analyses. On curves rebuilt from public records, the range lies above one at all four reported horizons of a colon cancer trial and at the first two of a heart failure (HF-ACTION) subgroup, and straddles one at three and four years. In a nominal patient bootstrap the colon lower limits stay above one at each horizon taken separately, and none of the HF-ACTION directions is retained. Under Mao's assumption of nonnegative association between the nonfatal event and death (cross-ratio at least one), the plug-in outer range lies above one at all four HF-ACTION horizons. We also note that the WinKM software takes a running maximum of the win and loss totals across horizons, which leaves them unchanged only when both are nondecreasing over the evaluation grid, and give an example where it reverses the direction of effect.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\subsection*{The win ratio}
+Many cardiovascular and oncology trials now report a \emph{win ratio} \cite{pocock2012,li2026}, a summary of prioritised pairwise comparisons in the tradition of \cite{finkelstein1999,buyse2010}. Draw one patient from the treatment arm and one from the control arm and compare them over a fixed period. If either dies within the period, whoever lives longer wins. If both are alive at the end, the one whose first nonfatal event (relapse, progression or hospitalisation) came later wins; if neither had one, or both had one on the same day, they tie. The win ratio is the probability that the treatment patient wins divided by the probability that the control patient wins. A ratio above one favours treatment. The difference of the two probabilities, \(W-L\), is the \emph{net benefit} \cite{buyse2010}. The population value of either depends on the chosen period, the \emph{horizon} \(\tau\) \cite{mao2024}.
+
+\subsection*{Why the curves are often all a reviewer has}
+A reviewer, guideline panel or meta-analyst usually sees only the published Kaplan--Meier curves: overall survival and event-free survival (time to death or the first nonfatal event, whichever comes first) in each arm. Mao \cite{mao2025} showed how to approximate a win ratio from such summaries, implemented the method in the WinKM software \cite{winkm} and compared the results with estimates from individual records. The obstacle is easy to state. The four curves give the survival comparison exactly. They also say how many patients in each arm are alive and event-free at each date. They do not say how many of the patients who relapsed by, say, six months were still alive at the horizon. That overlap decides the second comparison, and Mao's method fills it in from additional event counts and a model of the association between relapse and death.
+
+\subsection*{What this paper does}
+We ask a question that needs no dependence model: over \emph{all} ways of linking event times and death times within each arm that reproduce the four curves, what are the smallest and largest win ratios? If the whole range lies on one side of one, the curves alone settle the direction of the comparison (for the plug-in curves; sampling error is a separate matter, treated in Section~\ref{sec:sampling}). The answer combines two published results. Arnold, Molchanov and Ziegel \cite[Theorem~6]{arnold2020} give the two extreme joint laws of an ordered pair of times with given marginals, and Mao \cite[Section~2.2]{mao2025} observes that the survivor comparison moves monotonically with the survivors' event-time distribution. The contributions are:
+\begin{enumerate}
+\item the sharp interval for the death-first win ratio, win and loss probabilities and net benefit given four survival curves, with ties and atoms, and the fact that the same two pairs of joint laws attain the ends at every horizon (Theorem~\ref{th:main}); this also gives the sharp range for an independent random comparison time;
+\item a sharp interval when the trial also reports linked counts, such as the number of patients who relapsed by six months and survived one year, with an exact compatibility test and an explicit construction (Proposition~\ref{th:anchors});
+\item two layers of interpretation for the reconstructions in \cite{mao2025}: a comparison with the bounds Mao derives with and without his association assumption, and a sampling layer (a patient bootstrap, and a general proposition that carries confidence bands for the curves through to the ratio);
+\item an observation about WinKM: a running maximum applied to the win and loss totals leaves them unchanged only when both are nondecreasing over the evaluation grid, which need not hold, together with a line-checked modification and its effect on the published examples.
+\end{enumerate}
+Section~\ref{sec:theory} sets up notation and states the main theorem. Section~\ref{sec:attain} proves it and describes the computation. Section~\ref{sec:anchors} adds linked counts. Section~\ref{sec:studies} applies the bounds to three trials and compares them with Mao's bounds. Section~\ref{sec:sampling} adds sampling uncertainty. Section~\ref{sec:software} discusses horizon-specific totals in WinKM, and Section~\ref{sec:discussion} discusses scope. Appendix~\ref{sec:stability} bounds the effect of errors in the curves and Appendix~\ref{sec:ipcw} records the software reproduction.
+
+\section{Setting and sharp bounds}\label{sec:theory}
+This section fixes notation, isolates the one quantity the four curves leave open, and states the main result.
+
+Let \(E\) be the time to death or first nonfatal event, whichever comes first, and \(D\) the time to death. In each arm \(a=0,1\) write \(F_a(t)=\Prb(E_a\le t)\) and \(G_a(t)=\Prb(D_a\le t)\); thus \(1-G_a\) is the overall survival curve and \(1-F_a\) the event-free survival curve. Control is arm 0 and treatment arm 1. The two compared patients are independent. Within a patient we require only \(E\le D\), hence \(F\ge G\). Conversely every ordered pair \((E,D)\) represents a valid event history: assign the nonfatal event at \(E\) when \(E<D\), and no prior nonfatal event when \(E=D\). Times can be censored administratively at a common terminal category beyond the horizon.
+
+Our convention includes events at \(\tau\), counts only strict wins, leaves simultaneous deaths unresolved, and consults the second tier only when both patients survive beyond \(\tau\). Equal nonfatal times are ties. These choices specify how to use step curves; at continuous event times they agree with the fixed-horizon rule of \cite[equation~(1)]{mao2025}. Times start at zero; cumulative functions have left limit zero there.
+
+The one quantity that the curves leave undetermined is
+\[
+ b_a(t)=\Prb(E_a\le t,\ D_a>\tau),\qquad 0\le t\le\tau,
+\]
+the fraction of the \emph{whole arm} who had an event by \(t\) and are alive at the horizon. For fixed \(\tau\), set
+\begin{equation}
+ l_a(t)=\pos{F_a(t)-G_a(\tau)},\qquad
+ u_a(t)=\inf_{t\le s\le\tau}\{F_a(s)-G_a(s)\}.
+ \label{eq:bounds}
+\end{equation}
+At \(\tau\) both equal \(F_a(\tau)-G_a(\tau)\). At earlier times, \(l\) allocates as many early events as possible to patients who die by \(\tau\). The upper curve \(u\) caps \(b(t)\) by the smallest mass, over intervening times \(s\), of patients who have had an event and are still alive at \(s\).
+
+\emph{A worked example.} Take four patients per arm and \(\tau=4\). In the control arm one patient has a nonfatal event at time 1, one at time 2, one of these two dies at time 3, and two remain event-free. In the treatment arm one patient has an event at 1.5 and survives, and three remain event-free. The four curves are the same whichever control patient dies, but the comparisons are not. If the patient with the earlier event dies (\(b_0=l_0\)), the surviving control with an event had it at time 2, later than the treated patient's 1.5; counting the 16 pairs gives \(W=7/16\), \(L=3/16\) and a ratio of \(7/3\). If the patient with the later event dies (\(b_0=u_0\)), the surviving control had the event at time 1, and \(W=1/2\), \(L=1/8\), ratio 4. The treatment arm has no deaths, so \(l_1=u_1\) and its linkage is fixed. The curves therefore determine the ratio only up to the interval \([7/3,4]\), and the two ends are the two extreme linkages: early events assigned to those who die, or to those who survive.
+
+For proposed survivor curves \(b_0,b_1\), the probability that arm \(a\) wins against \(c=1-a\) is
+\begin{equation}
+ W_{a c}(b_a,b_c)=
+ \int_{[0,\tau]} [1-G_a(t)]\,dG_c(t)
+ +\int_{[0,\tau]}[1-G_a(\tau)-b_a(t)]\,db_c(t).
+ \label{eq:win}
+\end{equation}
+The first integrand counts opponents still alive strictly after a death. The second counts horizon survivors still event-free strictly after the other survivor's event. Set \(W=W_{10}\) (treatment wins) and \(L=W_{01}\) (control wins).
+
+\begin{theorem}[Sharp death-first comparison]\label{th:main}
+Fix the four marginal curves. Among all within-arm joint laws of \((E_a,D_a)\) with \(E_a\le D_a\) and these marginals, the pair of survivor curves \((b_0,b_1)=(l_0,u_1)\) attains the smallest \(W\) and the largest \(L\) together, and \((u_0,l_1)\) attains the largest \(W\) and the smallest \(L\) together. The same two pairs of joint laws attain their respective boundaries at every horizon. Consequently, when the smallest attainable \(L\) is positive, \(W/L\) evaluated at the two pairs gives the endpoints of the set of attainable win ratios at each fixed horizon, and every value in between is attained at that horizon. Subtracting gives sharp net-benefit bounds without a positivity condition.
+\end{theorem}
+
+The extreme joint laws themselves, and the fact that each is a single law serving all time points, are Theorem~6 of \cite{arnold2020}; that a later survivor event-time distribution helps an arm in the survivor comparison is noted in \cite[Section~2.2]{mao2025}. The theorem's content is the combination: opposite extreme laws in the two arms optimise the numerator and the denominator of the ratio in compatible directions, with ties and atoms, at every horizon at once.
+
+\section{Attainment and computation}\label{sec:attain}
+This section proves Theorem~\ref{th:main}, extends it to a random comparison time, and explains the calculation.
+
+For a single arm write \(C(t,s)=\Prb(E\le t,D\le s)\). When \(t\le s\), Arnold, Molchanov and Ziegel \cite[Theorem~6]{arnold2020} give the following smallest and largest joint distribution functions:
+\[
+ C_{\min}(t,s)=F(t)-\inf_{t\le v\le s}\{F(v)-G(v)\},\qquad
+ C_{\max}(t,s)=\min\{F(t),G(s)\}.
+\]
+For \(t>s\) both equal \(G(s)\). Each displayed function is the joint distribution function of one law with the required marginals. This matters: a pointwise inequality alone would leave open whether several time points could realise the bound together. Since \(b(t)=F(t)-C(t,\tau)\), these give \eqref{eq:bounds}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+When both patients survive, give each their event time if it is at most \(\tau\), and assign a common top rank otherwise. In arm \(a\) the distribution function of this rank below the top is \(b_a/(1-G_a(\tau))\). A smaller \(b_a\) gives a stochastically later rank. Under a common uniform quantile coupling, replacing one rank by a later one can only increase its indicator of beating an independent opponent, and can only decrease the indicator of losing. This holds with ties. If an arm has no survivors, the second integral vanishes. Death comparisons use only \(G_0,G_1\), proving the assertions about \(W\) and \(L\). The two laws supplied by \cite{arnold2020} do not involve \(\tau\). Selecting opposite laws in the two arms establishes simultaneous attainment. For the interior of the ratio interval, mix each arm's two laws with a common weight moving from one endpoint pair to the other; the mixtures keep the marginals, and both win probabilities are polynomials in the weight. A positive denominator makes their ratio continuous, so every intermediate value is attained. This interpolation is made at one horizon; the theorem asserts that the two boundary curves are attainable over time, not that arbitrary interior choices at different dates are jointly attainable.
+\end{proof}
+
+\subsection{An independent comparison time}
+Suppose two patients are compared at a common time \(U\) independent of their event histories, with known law \(K\) on \([0,T]\) for a \(T\) up to which the four curves are available, for instance through independent administrative follow-up \cite{mao2024}; when each patient has an independent censoring time \(C_i\), the comparison time of a pair is \(\min(C_i,C_j,\tau)\) and \(K\) is the law of that minimum. The overall win and loss probabilities are \(\int W(\tau)\,dK(\tau)\) and \(\int L(\tau)\,dK(\tau)\). Because the same two joint laws attain the pointwise bounds at every \(\tau\), integrating the two extreme pairs against \(K\) gives the sharp bounds on both integrals, and the same mixture path fills the ratio interval when the integrated minimum loss is positive. An average of horizon-specific ratios is a different quantity.
+
+\subsection{Computation on a time grid}
+Merge the four jump-time lists, carry the latest cumulative values forward, and include the horizon. Read \eqref{eq:bounds} backwards to obtain all \(u(t)\) with one running minimum. Replace each Stieltjes integral by a sum of the integrand times the jump at that time. On an aligned grid of \(k\) times this costs \(O(k)\) arithmetic operations per horizon; exact rational arithmetic adds a bit-length cost. The software rejects increasing survival curves and event-free survival above overall survival. When losses vanish it reports positive wins divided by zero as infinite and zero divided by zero as undefined; the theorem makes no interval claim about undefined ratios.
+
+An independent construction \cite{nutz2022} processes the grid forwards. Put new \(E\)-mass into a queue and satisfy the current death mass from the oldest available events to realise \(C_{\max}\), or from the newest to realise \(C_{\min}\). The order \(F\ge G\) prevents a shortage. A terminal category holds residual mass. The supplied verifier reconstructs these sparse joint laws and checks every marginal before counting wins.
+
+\subsection{Tie probabilities}
+On a discrete grid the tie probability is the sum of three disjoint terms: both survive event-free, deaths tie by \(\tau\), or both survive with equal early-event times. These have masses \((1-F_0(\tau))(1-F_1(\tau))\), \(\sum_t\Delta G_0(t)\Delta G_1(t)\), and \(\sum_t\Delta b_0(t)\Delta b_1(t)\), with both sums through \(\tau\). For continuous marginals only the first term remains.
+
+\section{Bounds with linked event counts}\label{sec:anchors}
+This section shows how much a single extra linked count narrows the range, and proves that the narrowed range is again sharp.
+
+At a fixed horizon a trial can report, for example, the fraction of its entire control arm who relapsed by six months and were alive at one year. That single number gives one value of \(b_0\). A count divided by the number of survivors has a different denominator; multiply a survivor-specific fraction by the arm's survival probability first. Under censoring the linked quantity itself may need estimation.
+
+\begin{proposition}[A sharp interval with linked landmarks]\label{th:anchors}
+Fix the horizon and one arm. Suppose finitely many landmarks specify \(b(s_j)=v_j\). With \(l,u\) as in \eqref{eq:bounds}, define
+\begin{align}
+ l_*(t)&=\max\bigl\{l(t),\ \max_j [v_j-(F(s_j)-F(t))_+]\bigr\},\nonumber\\
+ u_*(t)&=\min\bigl\{u(t),\ \min_j [v_j+(F(t)-F(s_j))_+]\bigr\}.
+ \label{eq:anch}
+\end{align}
+The landmarks are compatible exactly when \(l_*\le u_*\) everywhere. Then \(l_*,u_*\) are the smallest and largest possible whole survivor curves, both attainable. Using them in Theorem~\ref{th:main} gives sharp bounds at this horizon.
+\end{proposition}
+\begin{proof}
+For \(s<t\), a survivor subdistribution satisfies \(0\le b(t)-b(s)\le F(t)-F(s)\). These inequalities propagate each known value both ways and give \eqref{eq:anch}. For sufficiency, observe that \(l,u\) are themselves survivor subdistributions. The propagated functions in \eqref{eq:anch} also have nonnegative increments bounded by those of \(F\), and finite minima and maxima preserve these increment bounds and right continuity. If \(l_*\le u_*\), each candidate lies between \(l\) and \(u\), has their common terminal value and takes every prescribed value. Its initial atom cannot exceed \(F(0)\).
+
+It remains to realise any such candidate \(b\). Split the population at \(D\le\tau\). For this part, take the subdistributions \(F-b\) and \(G\) on \([0,\tau]\). They have the same mass \(G(\tau)\), and \(F-b\ge G\) since \(b\le u\le F-G\). Couple them in quantile order to obtain \(E\le D\). In the survivor part take cumulative \(E\)-mass \(b(t)\) through \(\tau\) and \(F(t)-G(\tau)\) afterwards. Its \(D\)-mass is zero through \(\tau\) and \(G(t)-G(\tau)\) afterwards. These too are ordered and have equal total mass. Couple them by quantiles and add the two subprobability laws, omitting empty parts. The sum has the required marginals and survivor curve. The arm-wise comparison argument of Theorem~\ref{th:main} now applies at this \(\tau\).
+\end{proof}
+
+\subsection{Six-month relapse among one-year survivors}
+Every patient in the released colon comparison has known one-year status. Among the 315 controls, 24 relapsed by six months and survived beyond one year; among 304 treated patients, seven did. Those two counts narrow the sharp interval from \([1.576,1.721]\) to \([1.603,1.692]\), removing about 39\% of its width. Checking all \(315\times304=95{,}760\) independent-arm pairings against the linked records gives 24,145 wins and 14,633 losses, a ratio of 1.650. Later horizons with censoring require a different treatment of linked counts.
+
+\section{Trial applications}\label{sec:studies}
+This section evaluates the ranges for Mao's two case studies and for a third trial known only from its published curves, and compares them with Mao's estimates and bounds. Throughout, ``the range lies above one'' is a statement about the plug-in curves; Section~\ref{sec:sampling} adds sampling error.
+
+\subsection{Colon cancer and the HF-ACTION subgroup}
+Mao's two examples compare levamisole plus fluorouracil with observation for stage C colon cancer \cite{moertel1990}, and exercise training plus usual care with usual care alone in a 426-person subgroup of the HF-ACTION heart failure trial \cite{oconnor2009,mao2025}. The second tier is first relapse in the former and first hospitalisation in the latter. We rebuilt the Kaplan--Meier step functions for death and for the first composite event from the public \texttt{rmt} records \cite{rmt}, which let us check the method against the truth; the bounds themselves use only the four curves. The rebuilt risk sets match every risk-table cell in the supplement of \cite{mao2025} (Figures~S5--S6). The colon data and Figure~S5 both give 315 controls and 304 treated patients; the main text of \cite{mao2025} gives 314 controls. HF-ACTION has 221 controls and 205 treated patients. One treated hospitalisation at time zero contributes to the event-free curve.
+
+Table~\ref{tab:trials} and Figure~\ref{fig:trials} compare the attainable ranges with Mao's two estimators.
+
+\begin{table}[!htbp]
+\caption{Treatment-to-control win ratios at the published horizons (years).
+Sharp bounds use the four survival curves rebuilt from the records.}
+\label{tab:trials}
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Published estimates \cite{mao2025}} & \multicolumn{2}{c}{Sharp bounds}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Study & Year & Count-adjusted & IPCW & Lower & Upper\\
+\midrule
+Colon cancer & 1 & 1.71 & 1.65 & 1.576 & 1.721\\
+ & 2 & 1.47 & 1.47 & 1.355 & 1.543\\
+ & 4 & 1.53 & 1.51 & 1.491 & 1.552\\
+ & 7 & 1.48 & 1.51 & 1.470 & 1.478\\
+\addlinespace
+HF-ACTION & 1 & 1.27 & 1.23 & 1.173 & 1.399\\
+ & 2 & 1.27 & 1.29 & 1.066 & 1.747\\
+ & 3 & 1.21 & 1.21 & 0.922 & 1.906\\
+ & 4 & 1.21 & 1.26 & 0.874 & 2.010\\
+\bottomrule
+\end{tabular*}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize
+\emph{Note.} Count-adjusted: Mao's summary-data reconstruction, which we reproduced to the published precision with the pinned WinKM code. IPCW: Mao's inverse-probability-of-censoring weighted estimate from the individual records, as published; Appendix~\ref{sec:ipcw} reports our rerun. The IPCW estimate uses the linked records and its own censoring weights, so it can fall outside a range evaluated at estimated marginal curves, as at seven years in the colon trial (1.51 against an upper bound of 1.478).
+\end{minipage}
+\end{table}
+
+At four years the two HF-ACTION witness populations have \((W,L)=(0.4613,0.5277)\) and \((0.6605,0.3286)\). Both reproduce every input survival step. Thus the missing linkage alone can reverse the direction, with the estimated curves held fixed. Mao's agreement between his reconstruction and the IPCW benchmark is evidence about the particular joint history in this trial, which the curves alone do not reveal.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{figure.pdf}
+\caption{Attainable win ratios in the colon cancer and HF-ACTION comparisons.
+Thick bars: sharp ranges given the rebuilt survival curves. Thin grey lines:
+nominal 95\% bootstrap limits for the range (Section~\ref{sec:sampling}). Diamonds: Mao's
+count-adjusted estimates; circles: his IPCW estimates from individual records.
+A ratio above one favours treatment.}
+\label{fig:trials}
+\end{figure}
+
+\subsection{Comparison with Mao's bounds}
+Mao \cite[Section~2.2]{mao2025} writes the survivor comparison through the event-free survival of horizon survivors, \(H(t\mid\tau)=1-b(t)/(1-G(\tau))\) in our notation, and notes elementary bounds on it. Here we use the bounds that follow from the accompanying set inclusions, written in terms of \(b\):
+\[
+ [F(t)-G(\tau)]_+\le b(t)\le\min\{F(t),\,1-G(\tau)\}.
+\]
+The lower one is our \(l\); the upper one uses only that horizon survivors with an early event cannot outnumber either all patients with a composite event or all horizon survivors. Inserting them into the win formula \eqref{eq:win} gives the outer ranges in the third column of Table~\ref{tab:mao}; the win probability is monotone in each arm's \(b\) pointwise (an integration by parts on the grid), so these are valid outer ranges even though the upper curve need not end at \(F(\tau)-G(\tau)\). They are considerably wider than the sharp ranges, because the sharp upper curve \(u\) also uses the requirement that patients with an event stay alive until \(\tau\). 
+
+Mao's Proposition~2.1 adds, under nonnegative association between the nonfatal event and death, expressed by a cross-ratio of at least one, the bound \(H(t\mid\tau)\ge H(t\mid t)\), that is \(b(t)\le(1-G(\tau))\{1-(1-F(t))/(1-G(t))\}\). For step curves we impose this conditional-survival inequality directly. Because \(b\) is nondecreasing, the admissible upper curve is the running minimum from the right of the smaller of \(u\) and this cap. With the sharp lower curve it gives the fourth column, an outer range for the plug-in curves under that assumption. It lies above one at every horizon of both studies. In HF-ACTION at three and four years the direction of the plug-in comparison therefore comes from the association assumption, not from the curves. Mao's further use of event counts and a fitted cross-ratio gives a separate approximate point estimate, which need not lie inside this range: at seven years in the colon trial the count-adjusted value returned by the pinned code, 1.4795, exceeds the range's upper end, 1.4776.
+
+\begin{table}[!htbp]
+\caption{Win-ratio ranges from the rebuilt curves: sharp (Theorem~\ref{th:main}), Mao's elementary pointwise bounds, and the range under Mao's nonnegative-association condition (all for the plug-in curves). The last column gives the nominal patient-bootstrap limits of Section~\ref{sec:sampling}.}
+\label{tab:mao}
+\centering
+\small
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rcccc@{}}
+\toprule
+Study & Year & Sharp & Elementary & Nonnegative association & Bootstrap 95\%\\
+\midrule
+Colon cancer & 1 & 1.576--1.721 & 1.061--2.253 & 1.583--1.716 & 1.143--2.456\\
+ & 2 & 1.355--1.543 & 0.828--2.525 & 1.365--1.532 & 1.056--2.015\\
+ & 4 & 1.491--1.552 & 0.857--2.827 & 1.491--1.550 & 1.175--1.983\\
+ & 7 & 1.470--1.478 & 0.896--2.252 & 1.470--1.478 & 1.174--1.868\\
+\addlinespace
+HF-ACTION & 1 & 1.173--1.399 & 1.054--1.725 & 1.190--1.364 & 0.897--1.834\\
+ & 2 & 1.066--1.747 & 0.899--2.452 & 1.130--1.552 & 0.838--2.248\\
+ & 3 & 0.922--1.906 & 0.734--2.791 & 1.043--1.576 & 0.710--2.474\\
+ & 4 & 0.874--2.010 & 0.699--2.811 & 1.031--1.594 & 0.668--2.666\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Sensitivity to digitisation}
+Mao also released graph coordinates digitised from the published figures. We repeated the analysis on them. Four grid points in the HF-ACTION control arm violate the required order, by at most 0.00310 in survival probability. We ran two explicit repairs, lowering event-free survival to overall survival at crossings or raising overall survival to event-free survival, using the source's interpolated values as steps on the merged grid with the reported horizons added. Both repairs gave the same eight classifications as the record-based curves. With the first repair the four-year HF-ACTION interval was \([0.872,2.018]\) and the seven-year colon interval \([1.471,1.483]\). At four years the HF-ACTION risk table contains only one control and six treated patients still at risk for the composite event.
+
+\subsection{ESCORT-1st}
+The WinKM tutorial \cite{winkm} digitises Figure~2 of the 2021 ESCORT-1st report \cite{luo2021}, which compared camrelizumab plus chemotherapy with placebo plus chemotherapy in oesophageal squamous cell carcinoma, with progression-free survival as the second tier. We fixed 6, 12 and 18 months before calculating the bounds. Using the last available grid point at each date, both order repairs give \([1.357,1.615]\) at six months and \([1.171,2.178]\) at twelve. The tutorial reports adjusted ratios of 1.46 and 1.55. Eight controls are still in the progression-free risk set at twelve months. At 18 months the curve-only result \([1.285,1.648]\) carries a stronger qualification: the digitised placebo progression-free curve ends at 16.70 months and its risk table has no controls at risk at 18, so this calculation holds the tail flat. No patient records exist for this example, so it has no sampling layer here.
+
+\section{Sampling uncertainty}\label{sec:sampling}
+The ranges so far treat estimated curves as if they were the population curves. This section asks which of the directions survive sampling error, first with a general device for confidence bands and then with a bootstrap.
+
+\subsection{Propagating confidence bands}
+Rank each patient's outcome on one ordered scale: deaths by \(\tau\) first, in order of death time; then horizon survivors with an event by \(\tau\), in order of event time; then event-free survivors, who share the top rank. A larger rank wins, and \(W\) is the probability that an independent treatment rank strictly exceeds a control rank. In arm \(a\) the rank distribution function is \(G_a(t)\) along the death tier, \(G_a(\tau)+b_a(t)\) along the survivor tier, and one at the top. For \(b=l\) the survivor tier is \(\max\{G(\tau),F(t)\}\); for \(b=u\) it is \(G(\tau)+\inf_{t\le s\le\tau}\{F(s)-G(s)\}\).
+
+\begin{proposition}[Band propagation]\label{th:bands}
+Fix a window \([0,T]\) and right-continuous step functions with finitely many jumps and values in \([0,1]\) such that \(F_a^-\le F_a\le F_a^+\) and \(G_a^-\le G_a\le G_a^+\) on \([0,T]\), \(a=0,1\). For \(\tau\le T\) and each arm let \(\check H_a^{\,l}\) be the running maximum (from the left, along the rank scale) of the function equal to \(G_a^-\) on the death tier and \(\max\{G_a^-(\tau),F_a^-(t)\}\) on the survivor tier; and let \(\hat H_a^{\,u}\) be the running minimum (from the right) of the function equal to \(G_a^+\) on the death tier and \(\min[1,\,G_a^+(\tau)+\inf_{t\le s\le\tau}\{F_a^+(s)-G_a^-(s)\}]\) on the survivor tier, both equal to one at the top. Write \(\hat X_a^{\,u}\sim\hat H_a^{\,u}\) and \(\check X_a^{\,l}\sim\check H_a^{\,l}\), with ranks from different arms independent. Then for every \(\tau\le T\) simultaneously
+\begin{align*}
+ \min W&\ge\Prb(\hat X_1^{\,u}>\check X_0^{\,l}), & \max L&\le\Prb(\check X_0^{\,l}>\hat X_1^{\,u}),\\
+ \max W&\le\Prb(\check X_1^{\,l}>\hat X_0^{\,u}), & \min L&\ge\Prb(\hat X_0^{\,u}>\check X_1^{\,l}),
+\end{align*}
+where the extremes are over all within-arm joint laws with the true marginals. Hence if the four inclusions hold with probability at least \(1-\alpha\), then with probability at least \(1-\alpha\), at every horizon in \([0,T]\) at which the propagated lower bound on \(L\) is positive, the ratios of these bounds contain the sharp win-ratio range.
+\end{proposition}
+\begin{proof}
+On each tier the rank distribution function of law \(l\) is nondecreasing in \(F\) and in \(G\). For law \(u\), \(G(\tau)\) enters twice, outside the infimum and inside it at \(s=\tau\); the survivor tier equals \(\min[G(\tau)+\inf_{t\le s<\tau}\{F(s)-G(s)\},\,F(\tau)]\), which is nondecreasing in \(F\) and in \(G(\tau)\) and nonincreasing in \(G(s)\) for \(s<\tau\). Replacing the outer \(G(\tau)\) by \(G^+(\tau)\), every \(F(s)\) by \(F^+(s)\) and every \(G(s)\) inside the infimum, including \(s=\tau\), by \(G^-(s)\) can only increase the expression, so the displayed function is a valid pointwise upper bound, and capping at one keeps it so; the lower envelope is obtained the same way with the opposite edges. The true rank distribution functions are nondecreasing, so a running maximum of a pointwise lower bound, or a running minimum of a pointwise upper bound, is still a bound; with \([0,1]\)-valued right-continuous step edges it is itself a distribution function on the rank scale. Finally, for independent ranks \(X\sim H\) and \(Y\sim K\), \(\Prb(X>Y)\) is nonincreasing in \(H\) and nondecreasing in \(K\) under the pointwise order, by the quantile coupling used in the proof of Theorem~\ref{th:main}. By that theorem the smallest \(W\) and largest \(L\) are attained with law \(u\) in the treatment arm and law \(l\) in the control arm, and the stochastically smallest treatment rank and largest control rank compatible with the bands bound both. The upper corner is symmetric. The ratio statement needs only that the denominator bound is positive.
+\end{proof}
+
+The proposition turns any simultaneous confidence bands for the four curves into confidence statements for the range at all horizons at once. With bands of the usual width it is, however, conservative, because it lets all four curves move to their worst edges independently. With a joint nominal 95\% bootstrap band for the four rebuilt curves (sup-\(t\) type), formed at the observed days and extended between them as right-continuous steps, so that its coverage refers to the curves at those days, the propagated limits for the colon trial at one year are \([0.41,7.01]\), and every horizon of both studies straddles one. At these sample sizes the band device is uninformative; it becomes useful in larger trials, since band widths shrink in proportion to the inverse square root of the sample size.
+
+\subsection{A patient bootstrap}
+A sharper answer comes from resampling the endpoints themselves. We resampled patients with replacement within each arm (4,000 resamples), rebuilt the four Kaplan--Meier curves and recomputed both sharp endpoints at every horizon. We report the interval from the 2.5\% quantile of the lower endpoint to the 97.5\% quantile of the upper endpoint as a nominal 95\% limit for the range at each horizon. If the two one-sided endpoint limits were each valid at level 2.5\%, the interval would cover the whole range, and hence the true ratio, with probability at least about 95\% \cite{imbens2004}. The endpoints involve running minima and positive parts, which are only directionally differentiable, and the standard bootstrap need not be consistent for such functionals \cite{fang2019}; we have not established that validity here. The bootstrap is meant to show the order of magnitude of sampling error relative to the dependence range.
+
+The last column of Table~\ref{tab:mao} gives the results. In the colon trial the lower limit stays above one at each of the four horizons taken separately (1.143, 1.056, 1.175 and 1.174), and at each horizon the lower endpoint exceeds one in at least 99\% of resamples. Requiring all four colon horizons at once (a common multiplier of bootstrap standard deviations on the log scale) keeps three of them, with two years at 0.987. In HF-ACTION none of the four horizons keeps its direction; even at one year, where the curve-only range lies above one, the lower limit is 0.897. In this subgroup sampling error, not only the missing linkage, prevents a conclusion. Width diagnostics help to read these results: the dependence range is wide when many patients are alive after an event (in HF-ACTION more than half of each arm at four years), whereas sampling error grows with thin late risk sets.
+
+\section{Horizon-specific win probabilities in WinKM}\label{sec:software}
+This section examines one step in WinKM \cite{winkm}, the software accompanying \cite{mao2025}, and states when it is exact.
+
+At the pinned revision, two functions, \texttt{compute\_win\_loss} for summary data and \texttt{ipcw\_\allowbreak win\_\allowbreak loss} for individual records, each finish by replacing the total win probability and the total loss probability, separately, by their running maxima over the evaluation grid (lines 559--560 and 1191--1192 of the file \texttt{winkm\_functions.R}). This leaves the values unchanged whenever both totals are nondecreasing in the horizon. That holds, for example, for continuous event times under a constant win ratio, where each total is a fixed multiple of the nondecreasing probability of a decided comparison \cite[equations~(3)--(5)]{mao2026}. It need not hold in general, because a pair that one patient wins early can be won by the other later \cite[Figure~2]{mao2024}, and this can move a population total down.
+
+\subsection*{An example}
+Suppose all treated patients relapse at time 1 and survive past time 4. All controls relapse at time 2. A proportion \(q\) of controls die at time 3 and the rest survive past 4. At time 2.5 all patients are alive and controls win every comparison, so \((W,L)=(0,1)\). At 3.5 death takes priority for the fraction \(q\), so \((W,L)=(q,1-q)\). The four curves determine the event histories relevant to these horizons, so these values are exact, and they remain so if the event times are spread continuously over sufficiently small disjoint intervals. The running maxima return \((q,1)\) at 3.5. For \(q=3/4\) the win ratio is 3, the returned ratio is 0.75, and the returned probabilities sum to 1.75.
+
+The same example bears on a statement about longer follow-up in the section of \cite{mao2024} headed ``Censoring decides the time frame of comparison'': ``So both the win and loss probabilities go up (regardless of the treatment effect).'' Before its equation~(5) that paper uses this to conclude that independent censoring before \(\tau\) gives an estimand \(\mathbb E\,w\{\min(\tau,C^{(1)},C^{(0)})\}\) smaller than \(w(\tau)\). The inequality \(\mathbb E\,W(U)\le W(\tau)\) for every independent common comparison time \(U\le\tau\) and every horizon is equivalent to \(W\) being nondecreasing (take constant \(U=s\le\tau\) for necessity). In the example the control probability falls from one to \(1-q\), so the direction of that censoring effect is not guaranteed in general, while it does hold in the constant-ratio setting above.
+
+\subsection*{Effect on the published examples}
+On the two case studies the operation changes little. Rerunning the pinned code with and without it, all eight count-adjusted ratios still round to the published values when it is kept; removing it changes the two-year HF-ACTION value from 1.2664 to 1.2835 (the largest change) and the seven-year colon value from 1.4795 to 1.4781, and no direction changes. A line-checked modification that returns each horizon's own totals, leaving the weights and the dependence approximation unchanged, is supplied as an R function together with a test that reproduces the example in both summary-data branches and in the individual-record routine. It has not been offered upstream. Whatever the estimator, exact probabilities satisfy \(W,L\ge0\) and \(W+L\le1\); unnormalised censoring-weighted estimates can exceed one in finite samples, which is better recorded as a diagnostic than corrected by post-processing.
+
+\section{Discussion}\label{sec:discussion}
+This section summarises what the four curves settle in the case studies and what lies outside the analysis.
+
+In Mao's two case studies, a reviewer with only the four curves can state the direction of the plug-in comparison at six of the eight published horizons without choosing how to link relapse or hospitalisation to later death. At the other two there are exact witnesses for both directions, and the reviewer can attach the range to a model estimate, adopt and state an association assumption such as Mao's nonnegative association, or seek survivor-specific counts. In the nominal bootstrap the colon lower limits stay above one at each horizon taken separately, and at three of the four when all are required together, while the HF-ACTION subgroup is too small for any direction to be secure.
+
+The analysis compares independently drawn patients under a two-tier rule in which death takes priority over the first nonfatal event. It gives neither a within-person causal probability nor a population confidence interval with established coverage; the bootstrap limits are nominal. Kaplan--Meier estimation requires appropriate censoring assumptions. Rebuilding individual records from published curves \cite{guyot2012} recovers the marginals but not the linkage, so it does not narrow the range. Dependence across more than two prioritised tiers, recurrent events, formal inference for the identified set \cite{imbens2004,fang2019}, and protocols that resolve simultaneous deaths by consulting the next tier need separate work. We have not computed the sharp set conditional on all the summaries WinKM uses (event counts and follow-up), which would separate what those counts identify from what the association model assumes. Li et al.\ found 90 individual-data win-ratio studies, including 55 reanalyses \cite{li2026}; how often only curves are available is not known.
+
+\section*{Data, code and authorship}
+The accompanying package contains the calculator, the exact certificates, the bootstrap and comparison scripts, the aggregate risk sets and per-patient exit times derived from the \texttt{rmt} records (redistributed under that package's GPL licence), and scripts that download the WinKM graph coordinates from the pinned commit and check them, since that repository carries no licence. The main scan and the explicit oldest/newest transport constructions agree exactly on all 24 case--horizon--input combinations; six further pairs of endpoints were checked for ESCORT-1st. The worked example of Section~\ref{sec:theory} is checked by direct counting. A separate three-patient-per-arm enumeration tests 10,000 marginal-pair/horizon cases, 32,400 matched worlds and 11,272 landmark groups against direct pair comparisons. These finite checks exercise ties, time zero, empty survivor groups and non-unique couplings; the proofs cover general distributions. The research, computation and drafting were carried out with AI assistance; the manuscript has not been peer reviewed.
+
+\Needspace{6\baselineskip}
+\appendix
+\input{stability.tex}
+\input{software-results.tex}
+
+\begin{thebibliography}{99}
+\bibitem{arnold2020} Arnold, S., Molchanov, I., \& Ziegel, J. F. (2020). Bivariate distributions with ordered marginals. \emph{Journal of Multivariate Analysis, 177}, 104585. \doi{10.1016/j.jmva.2019.104585}.
+
+\bibitem{buyse2010} Buyse, M. (2010). Generalized pairwise comparisons of prioritized outcomes in the two-sample problem. \emph{Statistics in Medicine, 29}(30), 3245--3257. \doi{10.1002/sim.3923}.
+
+\bibitem{fang2019} Fang, Z., \& Santos, A. (2018). Inference on directionally differentiable functions. \emph{The Review of Economic Studies}. \doi{10.1093/restud/rdy049}.
+
+\bibitem{finkelstein1999} Finkelstein, D. M., \& Schoenfeld, D. A. (1999). Combining mortality and longitudinal measures in clinical trials. \emph{Statistics in Medicine, 18}(11), 1341--1354. \doi{10.1002/(SICI)1097-0258(19990615)18:11<1341::AID-SIM129>3.0.CO;2-7}.
+
+\bibitem{guyot2012} Guyot, P., Ades, A., Ouwens, M., \& Welton, N. (2012). Enhanced secondary analysis of survival data: reconstructing the data from published Kaplan-Meier survival curves. \emph{BMC Medical Research Methodology, 12}, 9. \doi{10.1186/1471-2288-12-9}.
+
+\bibitem{imbens2004} Imbens, G. W., \& Manski, C. F. (2004). Confidence intervals for partially identified parameters. \emph{Econometrica, 72}(6), 1845--1857. \doi{10.1111/j.1468-0262.2004.00555.x}.
+
+\bibitem{li2026} Li, Q., Zhu, Y., Zhao, Y., Danzeng, C., Wang, D., Jiang, R., Chen, F., Lin, X., Hu, L., \& Wang, Y. (2026). The win ratio in contemporary clinical trials: Growing adoption and interpretation challenges---a meta-epidemiological study. \emph{Journal of Clinical Epidemiology, 196}, 112315. \doi{10.1016/j.jclinepi.2026.112315}.
+
+\bibitem{luo2021} Luo, H., et al. (2021). Effect of camrelizumab vs placebo added to chemotherapy on survival and progression-free survival in patients with advanced or metastatic esophageal squamous cell carcinoma. \emph{JAMA, 326}, 916--925. \doi{10.1001/jama.2021.12836}.
+
+\bibitem{mao2024} Mao, L. (2024). Defining estimand for the win ratio: Separate the true effect from censoring. \emph{Clinical Trials, 21}, 584--594. \doi{10.1177/17407745241259356}.
+
+\bibitem{mao2025} Mao, L. (2025). Approximating win-loss probabilities based on the overall and event-free survival functions. \emph{Statistics \& Probability Letters, 226}, 110478. \doi{10.1016/j.spl.2025.110478}.
+
+\bibitem{mao2026} Mao, L. (2026). Predicting win-loss probabilities for composite time-to-event outcomes under the proportional win-fractions regression model. \emph{Statistics in Medicine, 45}, e70569. \doi{10.1002/sim.70569}.
+
+\bibitem{winkm} Mao, L. (2025). \emph{WinKM: Calculating win--loss statistics using summary data}. \href{https://github.com/lmaowisc/winkm/tree/18b474ceba470be2b9048bd17b9d5e5b8b675c15}{Source code, revision \texttt{18b474c}}. \url{https://lmaowisc.github.io/winkm/}.
+
+\bibitem{rmt} Mao, L. (2021). \emph{rmt: Restricted mean time in favor of treatment}. R package version 1.0. \url{https://CRAN.R-project.org/package=rmt}.
+
+\bibitem{moertel1990} Moertel, C., Fleming, T., Macdonald, J., Haller, D., Laurie, J., Goodman, P., et al. (1990). Levamisole and fluorouracil for adjuvant therapy of resected colon carcinoma. \emph{New England Journal of Medicine, 322}, 352--358. \doi{10.1056/nejm199002083220602}.
+
+\bibitem{nutz2022} Nutz, M., \& Wang, R. (2022). The directional optimal transport. \emph{Annals of Applied Probability, 32}, 1400--1420. \doi{10.1214/21-AAP1712}.
+
+\bibitem{oconnor2009} O'Connor, C., Whellan, D., Lee, K., Keteyian, S., Cooper, L., Ellis, S., et al. (2009). Efficacy and safety of exercise training in patients with chronic heart failure. \emph{JAMA, 301}(14), 1439. \doi{10.1001/jama.2009.454}.
+
+\bibitem{pocock2012} Pocock, S. J., Ariti, C. A., Collier, T. J., \& Wang, D. (2012). The win ratio: a new approach to the analysis of composite endpoints in clinical trials based on clinical priorities. \emph{European Heart Journal, 33}, 176--182. \doi{10.1093/eurheartj/ehr352}.
+\end{thebibliography}
+\end{document}

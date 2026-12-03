@@ -1,0 +1,213 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 3 December 2026 for 0.1.0-candidate from the dated searches and source reading of the research and internal AI-assisted review (3 December 2026), the bibliography in manuscript.tex, REVIEW_SUMMARY.md and the paper. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Sharp range of the death-first win ratio, win and loss probabilities and net benefit given four survival curves, with ties and atoms, jointly attained at every horizon by two fixed pairs of joint laws",
+   "unit": "statement",
+   "paperLocation": "Theorem 1; Sections 2-3",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "keyword searches (OpenAlex, Crossref, Semantic Scholar, arXiv): win ratio, win probability, net treatment benefit, generalized pairwise comparisons and prioritized composite combined with bounds, partial identification, event-free survival, semi-competing risks, illness-death, survivors and dependence uncertainty",
+     "query": "sharp range of a death-first win ratio given overall and event-free survival curves"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "OpenAlex and Crossref forward citations of Mao (2025) (none indexed), Oakes (2016) (117 records), Arnold-Molchanov-Ziegel (2020) (5) and Nutz-Wang (2022) (27); all titles screened",
+     "query": "citing works of the four closest sources"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "mathematical searches: ordered marginals, directional lower coupling, Bertino copula, diagonal mass, competing-risks subdistributions, the running-infimum formula, Frechet bounds with prescribed values",
+     "query": "extremal joint laws for ordered pairs; propagation of known values (found Tankov 2011, credited as precedent in the review)"
+    }
+   ],
+   "closestPriorWork": "Arnold, Molchanov and Ziegel 2020, Theorem 6 (extremal laws for ordered pairs); Mao 2025, Section 2.2 (survivor comparison monotone in the survivor event law; elementary bounds)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the theorem combines two published results and is presented that way; no source states this interval for the clinical estimand or its joint attainment across arms and horizons"
+  },
+  {
+   "claim": "Sharp interval with linked landmark counts, with an exact compatibility test and explicit construction",
+   "unit": "statement",
+   "paperLocation": "Proposition 2; Section 4",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "keyword searches (OpenAlex, Crossref, Semantic Scholar, arXiv): win ratio, win probability, net treatment benefit, generalized pairwise comparisons and prioritized composite combined with bounds, partial identification, event-free survival, semi-competing risks, illness-death, survivors and dependence uncertainty",
+     "query": "sharp range of a death-first win ratio given overall and event-free survival curves"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "mathematical searches: ordered marginals, directional lower coupling, Bertino copula, diagonal mass, competing-risks subdistributions, the running-infimum formula, Frechet bounds with prescribed values",
+     "query": "extremal joint laws for ordered pairs; propagation of known values (found Tankov 2011, credited as precedent in the review)"
+    }
+   ],
+   "closestPriorWork": "Tankov 2011 (improved Frechet bounds with prescribed values; Lipschitz propagation precedent)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the propagation mechanism has precedent; the count-constrained death-first interval was not found"
+  },
+  {
+   "claim": "Band propagation from simultaneous curve bands to the ratio; nominal patient bootstrap; comparison with Mao's elementary and nonnegative-association bounds on his two case studies",
+   "unit": "statement",
+   "paperLocation": "Proposition 3; Sections 5.2 and 6",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "keyword searches (OpenAlex, Crossref, Semantic Scholar, arXiv): win ratio, win probability, net treatment benefit, generalized pairwise comparisons and prioritized composite combined with bounds, partial identification, event-free survival, semi-competing risks, illness-death, survivors and dependence uncertainty",
+     "query": "sharp range of a death-first win ratio given overall and event-free survival curves"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "OpenAlex and Crossref forward citations of Mao (2025) (none indexed), Oakes (2016) (117 records), Arnold-Molchanov-Ziegel (2020) (5) and Nutz-Wang (2022) (27); all titles screened",
+     "query": "citing works of the four closest sources"
+    }
+   ],
+   "closestPriorWork": "Mao 2025 (bounds and case studies); Imbens and Manski 2004; Fang and Santos 2018",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "the classifications of Mao's benchmarks under each layer were not found; inference tools are credited"
+  },
+  {
+   "claim": "WinKM running maximum across horizons leaves win and loss totals unchanged only when both are nondecreasing over the grid; example reversing the direction",
+   "unit": "statement",
+   "paperLocation": "Section 7; Appendix B",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "searches pairing win probability, win fraction, censoring and follow-up with decreasing, nonmonotonic and switch; Mao (2024) and Mao (2026) read in full",
+     "query": "horizon monotonicity of win and loss probabilities; running maximum in software"
+    }
+   ],
+   "closestPriorWork": "Mao 2024 (monotonicity statement; Figure 2 pair-level reversal); Mao 2026 (proportional win-fractions condition); Finkelstein and Schoenfeld 2019 (win components over time)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "that follow-up changes pairwise results is known and credited; the population-level condition and its consequence for the pinned software were not found"
+  },
+  {
+   "claim": "Method: compose extremal ordered couplings with a monotone survivor functional; exact rational computation on a merged time grid; record-based curve reconstruction from rmt with risk-table checks",
+   "unit": "method",
+   "paperLocation": "Sections 3 and 3.2; data/PROVENANCE.md",
+   "searches": [
+    {
+     "date": "2026-12-03",
+     "corpus": "mathematical searches: ordered marginals, directional lower coupling, Bertino copula, diagonal mass, competing-risks subdistributions, the running-infimum formula, Frechet bounds with prescribed values",
+     "query": "extremal joint laws for ordered pairs; propagation of known values (found Tankov 2011, credited as precedent in the review)"
+    },
+    {
+     "date": "2026-12-03",
+     "corpus": "keyword searches (OpenAlex, Crossref, Semantic Scholar, arXiv): win ratio, win probability, net treatment benefit, generalized pairwise comparisons and prioritized composite combined with bounds, partial identification, event-free survival, semi-competing risks, illness-death, survivors and dependence uncertainty",
+     "query": "sharp range of a death-first win ratio given overall and event-free survival curves"
+    }
+   ],
+   "closestPriorWork": "Arnold, Molchanov and Ziegel 2020; Nutz and Wang 2022 (directional transport); Guyot et al. 2012 (curve reconstruction)",
+   "verdict": "known-cited",
+   "verdictNote": "the techniques are standard and credited; their use for curve-only win-ratio bounds is new within the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Mao, L., Statistics & Probability Letters 226, 110478 (2025), with supplement",
+   "usedFor": "estimand, Section 2.2 ordering and bounds, case studies, risk tables (Figures S5-S6)",
+   "readWhat": "main article and complete supplement (PMC12302770)",
+   "evidenceLocator": "https://doi.org/10.1016/j.spl.2025.110478",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Arnold, S., Molchanov, I. and Ziegel, J. F., Journal of Multivariate Analysis 177, 104585 (2020)",
+   "usedFor": "Theorem 6 (extremal joint laws)",
+   "readWhat": "complete 14-page author version including proofs (arXiv:1902.04299)",
+   "evidenceLocator": "https://doi.org/10.1016/j.jmva.2019.104585",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Mao, L., Clinical Trials 21, 584-594 (2024)",
+   "usedFor": "horizon-monotonicity statement quoted in Section 7",
+   "readWhat": "complete main text with tables and Figure 2 (PMC11502278)",
+   "evidenceLocator": "https://doi.org/10.1177/17407745241259356",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Mao, L., Statistics in Medicine 45, e70569 (2026)",
+   "usedFor": "proportional win-fractions condition for monotone totals",
+   "readWhat": "complete main text (PMC13124461); variance supplement not rederived",
+   "evidenceLocator": "https://doi.org/10.1002/sim.70569",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Mao, L., WinKM source at commit 18b474c (2025)",
+   "usedFor": "Section 7 and Appendix B audits",
+   "readWhat": "pinned source of every function used, case inputs and tutorial",
+   "evidenceLocator": "https://github.com/lmaowisc/winkm/tree/18b474ceba470be2b9048bd17b9d5e5b8b675c15",
+   "date": "2026-12-03"
+  },
+  {
+   "citation": "Luo, H. et al., JAMA 326, 916-925 (2021)",
+   "usedFor": "ESCORT-1st application (Section 5.4)",
+   "readWhat": "complete article including Figure 2 and risk tables",
+   "evidenceLocator": "https://doi.org/10.1001/jama.2021.12836",
+   "date": "2026-12-03"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Sharp set conditional on WinKM's additional event counts",
+   "closingQuestion": "Does a known theorem give the sharp set with fixed event counts?",
+   "triedOrSearched": "ordered-transport and copula-section searches; nothing found for count constraints",
+   "estimatedCost": "1-3 weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "needs a new extremal construction; stated as open in the Discussion"
+  },
+  {
+   "limitation": "Coverage of the bootstrap endpoint limits",
+   "closingQuestion": "Does a known result give valid one-sided limits for these nondifferentiable endpoints?",
+   "triedOrSearched": "Fang and Santos 2018 and Imbens and Manski 2004 considered",
+   "estimatedCost": "weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "the endpoints are only directionally differentiable; limits are labelled nominal"
+  },
+  {
+   "limitation": "Published HF-ACTION four-year IPCW value 1.26",
+   "closingQuestion": "Which evaluation grid or convention reproduces 1.26?",
+   "triedOrSearched": "twelve grid and convention variants (code/audit_ipcw_grids.R); none gives 1.26; the 3.8 and 3.9-year value is 1.255",
+   "estimatedCost": "unknown; needs the author's exact script",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "the published computation is not determined by the public code; nobody is contacted under the publication rules"
+  },
+  {
+   "limitation": "Two-tier rule only; no multi-tier extension",
+   "closingQuestion": "Do extremal laws extend to three components?",
+   "triedOrSearched": "reviewed by the panel; extremal laws for three ordered components are not lattice-ordered in general",
+   "estimatedCost": "research-level",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "outside the scope of this paper"
+  },
+  {
+   "limitation": "Abstract positivity qualification for the ratio",
+   "closingQuestion": "Is the ratio range sharp when the smallest loss probability is zero?",
+   "triedOrSearched": "Codex adversarial review; zero denominators handled explicitly in the calculator",
+   "estimatedCost": "hours",
+   "decision": "CLOSED",
+   "cheap": true
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (Claude panel and lead; Codex audit)",
+  "date": "2026-12-03",
+  "proposals": [
+   "sampling layer (band propagation and bootstrap)",
+   "comparison with Mao's own bounds",
+   "worked four-patient example",
+   "third trial (ESCORT-1st)",
+   "sharp set conditional on WinKM counts",
+   "multi-tier extension",
+   "trial register of curve-only win ratios"
+  ],
+  "actions": [
+   "Proposition 3, the bootstrap, Section 5.2 with Table 2, the worked example and ESCORT-1st added and audited",
+   "conditional sharp set, multi-tier extension and trial register not attempted; recorded as open"
+  ]
+ }
+}
